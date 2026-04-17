@@ -1,0 +1,18 @@
+  name: EKS Cluster Deploy                                                                                                                                                             
+                                                                                                                                                                                       
+  on:                                                                                                                                                                                  
+    repository_dispatch:                                                                                                                                                               
+      types: [eks-cluster-created]                                                                                                                                                     
+                                                                                                                                                                                       
+  jobs:                                                                                                                                                                                
+    deploy:                                                                                                                                                                            
+      runs-on: ubuntu-latest                                                                                                                                                           
+      steps:                                                                                                                                                                           
+        - uses: actions/checkout@v4                                                                                                                                                    
+                                                                                                                                                                                       
+        - name: Print cluster info                                                                                                                                                     
+          run: |                                                                                                                                                                       
+            echo "Cluster: ${{ github.event.client_payload.EKS_CLUSTER_NAME }}"                                                                                                        
+            echo "Region:  ${{ github.event.client_payload.EKS_REGION }}"                                                                                                              
+            echo "Account: ${{ github.event.client_payload.AWS_ACCOUNT_ID }}"                                                                                                          
+                                                                                  
